@@ -28,6 +28,13 @@ export default function Sidebar({active, setActive, isOpen, onClose}) {
       </p>
 
       <p
+        className={active === "monthly" ? "sidebar-item active" : "sidebar-item"}
+        onClick={() => handleNavigation("monthly")}
+      >
+        🗓️ Aylık Takvim
+      </p>
+
+      <p
         className={active === "stats" ? "sidebar-item active" : "sidebar-item"}
         onClick={() => handleNavigation("stats")}
       >

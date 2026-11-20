@@ -175,3 +175,175 @@ body {
     gap: 6px;
   }
 }
+
+
+/* ================================
+   AYLIK TAKVİM GENEL TASARIMI
+================================ */
+
+.monthly-container {
+  background: #111827;
+  padding: 20px;
+  border-radius: 14px;
+  color: white;
+}
+
+/* Ay başlığı ve önceki/sonraki ay butonları */
+
+.monthly-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+/* Ay ve yıl başlığının görünümü */
+
+.monthly-header h2 {
+  text-transform: capitalize;
+}
+
+/* Ay değiştirme ve bugüne dönme butonları */
+
+.monthly-header button,
+.monthly-today-button {
+  background: #1f2937;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* ================================
+   TAKVİM IZGARASI
+================================ */
+
+/* Takvim günlerini 7 sütun halinde yerleştirir */
+
+.monthly-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+
+/* Haftanın gün isimleri (Pzt, Sal, Çar...) */
+
+.monthly-weekday {
+  text-align: center;
+  color: #9ca3af;
+  padding: 10px 0;
+  font-weight: bold;
+}
+
+/* Takvimdeki her bir günün kutusu */
+
+.monthly-day {
+  min-height: 95px;
+  background: #1f2937;
+  border: 1px solid #374151;
+  border-radius: 8px;
+  padding: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+/* Fare ile üzerine gelindiğinde gün kutusunun görünümü */
+
+.monthly-day:hover {
+  background: #374151;
+}
+
+/* Kullanıcının seçtiği günü vurgular */
+
+.selected-day {
+  border: 2px solid #818cf8;
+}
+
+/* Bugünün tarihini diğer günlerden ayırır */
+
+.today-day {
+  background: #263449;
+}
+
+/* ================================
+   GÖREV GÖSTERGELERİ
+================================ */
+
+/* Gün içerisindeki görev sayısı */
+
+.monthly-task-info {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+/* Görevleri temsil eden küçük noktaların alanı */
+
+.monthly-dots {
+  display: flex;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+/* Tamamlanmamış görevlerin mor noktaları */
+
+.task-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #818cf8;
+}
+
+/* Tamamlanmış görevlerin yeşil noktaları */
+
+.task-dot.completed {
+  background: #22c55e;
+}
+
+/* Bugüne dön butonunun üst boşluğu */
+
+.monthly-today-button {
+  margin-top: 18px;
+}
+
+/* ================================
+   MOBİL UYUMLULUK
+================================ */
+
+/* Ekran genişliği 600px ve altına düştüğünde */
+
+@media (max-width: 600px) {
+
+  /* Takvim kenar boşluklarını küçültür */
+
+  .monthly-container {
+    padding: 10px;
+  }
+
+  /* Gün kutuları arasındaki boşluğu azaltır */
+
+  .monthly-grid {
+    gap: 4px;
+  }
+
+  /* Gün kutularını mobil ekrana uyarlar */
+
+  .monthly-day {
+    min-height: 65px;
+    padding: 5px;
+    font-size: 13px;
+  }
+
+  /* Haftanın gün isimlerini küçültür */
+
+  .monthly-weekday {
+    font-size: 11px;
+  }
+
+  /* Görev bilgilerini mobil ekrana uyarlar */
+
+  .monthly-task-info {
+    font-size: 9px;
+  }
+}

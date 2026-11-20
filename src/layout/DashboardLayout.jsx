@@ -4,6 +4,7 @@ import TaskBoard from "../components/TaskBoard";
 import AIPanel from "../components/AIPanel";
 import WeeklyView from "../components/WeeklyView";
 import StatsView from "../components/StatsView";
+import MonthlyView from "../components/MonthlyView";
 
 export default function DashboardLayout() {
   const [active, setActive] = useState(
@@ -106,6 +107,15 @@ export default function DashboardLayout() {
             selectedDate={selectedDate}
             setSelectedDate={setSelectedDate}
             allTasks={allTasks}
+          />
+        )}
+
+        {active === "monthly" && (
+          <MonthlyView
+            selectedDate={selectedDate}
+            setSelectedDate={setSelectedDate}
+            allTasks={allTasks}
+            setActive={setActive}
           />
         )}
 
