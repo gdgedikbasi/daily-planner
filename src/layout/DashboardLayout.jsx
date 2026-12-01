@@ -124,7 +124,10 @@ export default function DashboardLayout() {
       </div>
 
       {/* SAĞ PANEL */}
-      <AIPanel />
+      <AIPanel 
+        tasks={allTasks[selectedDate]||[]}
+        selectedDate={selectedDate}
+      />
     </div>
   );
 }

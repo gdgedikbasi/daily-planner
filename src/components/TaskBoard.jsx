@@ -1,13 +1,19 @@
 import { useState, useMemo } from "react";
-import { CheckCircle, Circle, Trash2, Pin } from "lucide-react";
+import { CheckCircle, Circle, Trash2, Pin, Pencil } from "lucide-react";
 import { Reorder, motion } from "framer-motion";
 import { calculateStats } from "../utils/taskStats";
+
 
 
 export default function TaskBoard({ selectedDate,allTasks,setAllTasks }) {
   const [task, setTask] = useState("");
   const [dueDate, setDueDate] = useState("");
   const [dueTime, setDueTime] = useState("");
+  const [editingTaskId,setEditingTaskId]=useState(null);
+  const [editedText,setEditedText]=useState("");
+  const[editedDueDate,setEditedDueDate]=useState("");
+  const [editedDueTime, setEditedDueTime] = useState("");
+  
 
 
   const [searchQuery, setSearchQuery] = useState("");
@@ -151,6 +157,36 @@ export default function TaskBoard({ selectedDate,allTasks,setAllTasks }) {
         return { ...t, priority: next };
       })
     );
+  };
+
+  const startEditing = (task) => {
+    setEditingTaskId(task.id);
+    setEditedText(task.text);
+    setEditedDueDate(task.dueDate || "");
+    setEditedDueTime(task.dueTime || "");
+  };
+
+  const saveEditedTask = () => {
+    if (!editedText.trim()) return;
+
+    updateTasks(
+      tasks.map((t) =>
+        t.id === editingTaskId
+          ? {
+              ...t,
+              text: editedText.trim(),
+              dueDate: editedDueDate,
+              dueTime: editedDueTime,
+            }
+          : t
+      )
+    );
+
+    setEditingTaskId(null);
+  };
+
+  const cancelEditing = () => {
+    setEditingTaskId(null);
   };
 
   const formatDate = (date) => {
@@ -304,15 +340,48 @@ export default function TaskBoard({ selectedDate,allTasks,setAllTasks }) {
               </div>
 
               <div style={{ flex: 1 }}>
-                <div
-                  style={{
-                    textDecoration: t.done
-                      ? "line-through"
-                      : "none",
-                  }}
-                >
-                  {t.text}
-                </div>
+                {editingTaskId === t.id ? (
+                  <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                    <input
+                      value={editedText}
+                      onChange={(e) => setEditedText(e.target.value)}
+                      placeholder="Görev adı"
+                      style={styles.input}
+                    />
+
+                    <input
+                      type="date"
+                      value={editedDueDate}
+                      onChange={(e) => setEditedDueDate(e.target.value)}
+                      style={styles.dateTimeInput}
+                    />
+
+                    <input
+                      type="time"
+                      value={editedDueTime}
+                      onChange={(e) => setEditedDueTime(e.target.value)}
+                      style={styles.dateTimeInput}
+                    />
+
+                    <div style={{ display: "flex", gap: 8 }}>
+                      <button onClick={saveEditedTask} style={styles.button}>
+                        Kaydet
+                      </button>
+
+                      <button onClick={cancelEditing} style={styles.filterButton}>
+                        İptal
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <div
+                    style={{
+                      textDecoration: t.done ? "line-through" : "none",
+                    }}
+                  >
+                    {t.text}
+                  </div>
+                )}
 
                 {t.createdAt && (
                   <small style={styles.date}>
@@ -365,6 +434,14 @@ export default function TaskBoard({ selectedDate,allTasks,setAllTasks }) {
               >
                 {t.priority}
               </button>
+
+              {editingTaskId !== t.id && (
+                <Pencil
+                  size={18}
+                  onClick={() => startEditing(t)}
+                  style={{ cursor: "pointer", color: "#a5b4fc" }}
+                />
+              )}
 
               <Pin
                 data-testid="pin-task"
