@@ -41,12 +41,7 @@ export default function Sidebar({active, setActive, isOpen, onClose}) {
         📊 İstatistik
       </p>
 
-      <p
-        className={active === "settings" ? "sidebar-item active" : "sidebar-item"}
-        onClick={() => handleNavigation("settings")}
-      >
-        ⚙️ Ayarlar
-      </p>
+      
     </div>
   );
 }
